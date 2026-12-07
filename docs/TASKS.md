@@ -102,7 +102,7 @@ Status legend: `[ ]` todo, `[~]` in progress, `[x]` done.
 ---
 
 ## T7: Demo mode
-- [ ] **Depends on:** T2, T6
+- [x] **Depends on:** T2, T6
 
 **Do**
 - Implement `demo/docker-compose.yml` per section 3.2: reuse `server/` files (no duplicated configs), add a bridge-network Node Exporter service, and use `demo/targets/nodes.yml` pointing to `node-exporter:9100`.

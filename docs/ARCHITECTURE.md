@@ -198,5 +198,6 @@ Loki + Grafana Alloy (Promtail is deprecated), Node Exporter basic auth/TLS, `pr
 | 2026-12-07 | Render Alertmanager config in `entrypoint.sh` via `sed` + `bot_token_file` | Official `prom/alertmanager:v0.35.1` image has no `envsubst`; `bot_token_file` keeps the bot token out of rendered YAML |
 | 2026-12-07 | Pin Grafana image to `grafana/grafana:13.3.2` | Latest stable Grafana OSS release at implementation time |
 | 2026-12-07 | Use *Node Exporter Full* ID `1860` revision `46` (`https://grafana.com/grafana/dashboards/1860`, downloaded from `https://grafana.com/api/dashboards/1860/revisions/46/download`), replacing `${ds_prometheus}` with fixed `uid: prometheus` | Ensures zero-touch dashboard provisioning without manual import |
+| 2026-12-07 | Reuse `server/docker-compose.yml` in `demo/docker-compose.yml` via `extends` + `volumes: !override` (single `-f` command: `docker compose --env-file .env -f demo/docker-compose.yml up -d`), requiring Docker Compose `>= v2.24.0` | Keeps one `-f` command, resolves `server/` relative mounts automatically, swaps only `targets/` to `demo/targets`, and isolates demo volumes/network under the `demo` project |
 
 The agent appends new entries here (pinned versions, dashboard revision, demo mechanism, any deviation).

@@ -1,0 +1,6 @@
+# Target for single-machine demo mode (scrapes the node-exporter service on the Compose network).
+- targets: ["node-exporter:9100"]
+  labels:
+    name: demo-host
+    environment: demo
+    role: general
