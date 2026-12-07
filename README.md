@@ -19,7 +19,6 @@ A ready-to-run monitoring stack for Linux servers built with **Prometheus**, **N
 - [Upgrading](#upgrading)
 - [Troubleshooting](#troubleshooting)
 - [Roadmap](#roadmap)
-- [License](#license)
 
 ## Overview and architecture
 
@@ -58,7 +57,6 @@ Linux-Server-Monitoring-Labs/
 ├── README.md                    # Project Instructions
 ├── docs/                        # Project documentation
 │   ├── ARCHITECTURE.md
-│   ├── TASKS.md
 │   └── AGENTS.md
 ├── server/                      # Monitoring server stack (Prometheus, Grafana, Alertmanager)
 │   ├── docker-compose.yml
