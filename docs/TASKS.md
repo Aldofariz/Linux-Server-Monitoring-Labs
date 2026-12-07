@@ -115,7 +115,7 @@ Status legend: `[ ]` todo, `[~]` in progress, `[x]` done.
 ---
 
 ## T8: Repo polish
-- [ ] **Depends on:** T7
+- [x] **Depends on:** T7
 
 **Do**
 - Re-check every file against AGENTS.md conventions (no `latest`, LF endings, comments, no secrets).

@@ -29,20 +29,23 @@ Data flow: `Node Exporter <-(scrape, pull)- Prometheus -(alerts)-> Alertmanager 
 - Targets are listed in `server/targets/nodes.yml`.
 
 ### 3.2 Demo mode (single machine)
-- Started from `demo/` with a single command, for example `docker compose -f demo/docker-compose.yml up -d`.
-- Must **reuse** `server/` configuration files (prometheus config, rules, alertmanager templates, Grafana provisioning). Do not copy them. Use Compose `include`, or multiple `-f` files with an override, whichever works; document the choice.
+- Started with a single command from the repo root: `docker compose --env-file .env -f demo/docker-compose.yml up -d`.
+- Reuses `server/docker-compose.yml` via `extends` and `volumes: !override` on `prometheus` (to swap `server/targets` for `demo/targets`) with zero duplicated config files. Requires Docker Compose `>= v2.24.0`.
 - Node Exporter in demo mode **cannot** use `network_mode: host` reliably on Docker Desktop. Run it as a normal service on the compose network (with `pid: host`, `/` mounted read-only at `/host`, `--path.rootfs=/host`) and scrape it as `node-exporter:9100`. Use a demo-specific targets file (`demo/targets/nodes.yml`) that points to it.
 - Demo mode must work on Linux, Docker Desktop (Windows via WSL, macOS).
 
 ## 4. Repository layout (target)
 
 ```
-infra-monitoring-lab/
+infra-monitoring-labs/
 ├── .env.example
 ├── .gitignore                  # ignores .env, local data
-├── .gitattributes              # *.sh, *.yml, *.tmpl text eol=lf
-├── LICENSE
-├── README.md / ARCHITECTURE.md / TASKS.md / AGENTS.md
+├── .gitattributes              # *.sh, *.yml, *.yaml, *.tmpl, *.json, *.md text eol=lf
+├── docs/
+│   ├── README.md
+│   ├── ARCHITECTURE.md
+│   ├── TASKS.md
+│   └── AGENTS.md
 ├── server/
 │   ├── docker-compose.yml
 │   ├── .env.example
@@ -170,7 +173,7 @@ Image versions are pinned in compose files (or in `.env` variables with pinned d
 
 ## 8. Conventions
 
-- Compose file format: no obsolete `version:` key. State the minimum Docker Compose version required.
+- Compose file format: no obsolete `version:` key. Minimum Docker Compose version: **v2.24.0** (required for `volumes: !override` in `demo/docker-compose.yml`; `server/` and `agent/` work with Docker Compose v2+).
 - Named volumes for persistent data. `restart: unless-stopped` for services.
 - Healthchecks where cheap (Prometheus `/-/ready`, Grafana `/api/health`, Alertmanager `/-/ready`), and `depends_on` conditions where useful.
 - YAML 2-space indent. Comments explain *why*, in English.
