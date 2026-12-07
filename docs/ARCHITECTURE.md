@@ -194,5 +194,7 @@ Loki + Grafana Alloy (Promtail is deprecated), Node Exporter basic auth/TLS, `pr
 | 2026-12-07 | Pin Prometheus image to `prom/prometheus:v3.16.0` | Latest stable Prometheus release at implementation time |
 | 2026-12-07 | Pin Node Exporter image to `prom/node-exporter:v1.13.1` | Latest stable Node Exporter release at implementation time |
 | 2026-12-07 | Refine `HighCPU` (`avg without (cpu, mode)`) and `DiskAlmostFull` (exclude `nsfs\|autofs`, `/var/lib/docker/.*`, `/host(/.*)?`, and `size > 0` guard) | Preserve `name` label in `HighCPU` annotations and avoid container/rootfs duplicate mountpoint noise |
+| 2026-12-07 | Pin Alertmanager image to `prom/alertmanager:v0.35.1` | Latest stable Alertmanager release at implementation time |
+| 2026-12-07 | Render Alertmanager config in `entrypoint.sh` via `sed` + `bot_token_file` | Official `prom/alertmanager:v0.35.1` image has no `envsubst`; `bot_token_file` keeps the bot token out of rendered YAML |
 
 The agent appends new entries here (pinned versions, dashboard revision, demo mechanism, any deviation).

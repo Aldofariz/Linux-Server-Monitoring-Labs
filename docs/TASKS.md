@@ -60,7 +60,7 @@ Status legend: `[ ]` todo, `[~]` in progress, `[x]` done.
 ---
 
 ## T4: Alertmanager and Telegram
-- [ ] **Depends on:** T1, T3
+- [x] **Depends on:** T1, T3
 
 **Do**
 - Create `alertmanager.telegram.yml.tmpl`, `alertmanager.null.yml.tmpl`, and `entrypoint.sh` per section 5.5.

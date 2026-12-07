@@ -25,8 +25,36 @@ services:
     networks:
       - monitoring
 
+  alertmanager:
+    image: prom/alertmanager:v0.35.1
+    restart: unless-stopped
+    entrypoint: ["/etc/alertmanager/entrypoint.sh"]
+    command:
+      - --storage.path=/alertmanager
+      - --web.listen-address=:9093
+    environment:
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN:-}
+      - TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID:-}
+    ports:
+      # Bind to localhost by default; override BIND_ADDRESS in .env for remote access
+      - "${BIND_ADDRESS:-127.0.0.1}:9093:9093"
+    volumes:
+      - ./alertmanager/entrypoint.sh:/etc/alertmanager/entrypoint.sh:ro
+      - ./alertmanager/alertmanager.telegram.yml.tmpl:/etc/alertmanager/templates/alertmanager.telegram.yml.tmpl:ro
+      - ./alertmanager/alertmanager.null.yml.tmpl:/etc/alertmanager/templates/alertmanager.null.yml.tmpl:ro
+      - alertmanager_data:/alertmanager
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:9093/-/ready"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    networks:
+      - monitoring
+
 volumes:
   prometheus_data:
+  alertmanager_data:
 
 networks:
   monitoring:

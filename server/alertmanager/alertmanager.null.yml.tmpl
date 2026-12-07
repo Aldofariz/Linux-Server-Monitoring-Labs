@@ -1,0 +1,19 @@
+route:
+  receiver: "null"
+  group_by: [alertname, instance]
+  group_wait: 30s
+  group_interval: 5m
+  repeat_interval: 4h
+
+inhibit_rules:
+  # Suppress warning alerts when the same instance already has a critical alert firing
+  - source_matchers:
+      - severity="critical"
+    target_matchers:
+      - severity="warning"
+    equal:
+      - instance
+
+receivers:
+  # Null receiver: allows Alertmanager to start cleanly when Telegram is not configured
+  - name: "null"
