@@ -47,7 +47,7 @@ Status legend: `[ ]` todo, `[~]` in progress, `[x]` done.
 ---
 
 ## T3: Alert rules
-- [ ] **Depends on:** T1
+- [x] **Depends on:** T1
 
 **Do**
 - Write `server/prometheus/rules/node-alerts.yml` with the four alerts in section 5.4, including `severity` labels and `summary`/`description` annotations.

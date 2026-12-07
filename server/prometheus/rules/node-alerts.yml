@@ -1,0 +1,55 @@
+groups:
+  - name: node-alerts
+    rules:
+      # InstanceDown: fires when a Node Exporter target fails scrapes for 2 minutes.
+      # Tune `for:` (e.g., 1m..5m) to trade faster detection against transient network blips.
+      - alert: InstanceDown
+        expr: up{job="node"} == 0
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Instance {{ $labels.instance }}{{ if $labels.name }} ({{ $labels.name }}){{ end }} is down"
+          description: "Node Exporter on {{ $labels.instance }}{{ if $labels.name }} ({{ $labels.name }}){{ end }} has been unreachable for 2 minutes (up={{ $value }})."
+
+      # HighCPU: fires when average non-idle CPU usage exceeds 85% for 10 minutes.
+      # Tune by changing `> 85` (e.g., `> 90`) or adjusting `for: 10m`.
+      # Aggregates without `cpu` and `mode` so target labels like `name` are preserved.
+      - alert: HighCPU
+        expr: 100 - avg without (cpu, mode) (rate(node_cpu_seconds_total{mode="idle"}[5m])) * 100 > 85
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High CPU usage on {{ $labels.instance }}{{ if $labels.name }} ({{ $labels.name }}){{ end }}"
+          description: "CPU usage on {{ $labels.instance }}{{ if $labels.name }} ({{ $labels.name }}){{ end }} is {{ printf \"%.1f\" $value }}% (threshold: 85%) for 10 minutes."
+
+      # HighMemory: fires when memory usage exceeds 90% (less than 10% MemAvailable) for 10 minutes.
+      # Tune by changing `> 90` (e.g., `> 85` for earlier warning) or adjusting `for: 10m`.
+      - alert: HighMemory
+        expr: (1 - node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes) * 100 > 90
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High memory usage on {{ $labels.instance }}{{ if $labels.name }} ({{ $labels.name }}){{ end }}"
+          description: "Memory usage on {{ $labels.instance }}{{ if $labels.name }} ({{ $labels.name }}){{ end }} is {{ printf \"%.1f\" $value }}% (threshold: 90%) for 10 minutes."
+
+      # DiskAlmostFull: fires when a host filesystem exceeds 85% usage for 10 minutes.
+      # Excludes pseudo/container filesystems, Docker overlay paths, `/host` mounts, and zero-size fs.
+      # Tune by changing `> 85` (e.g., `> 80` or `> 90`) or adjusting `for: 10m`.
+      - alert: DiskAlmostFull
+        expr: >-
+          (
+            1 - (
+              node_filesystem_avail_bytes{fstype!~"tmpfs|overlay|squashfs|ramfs|devtmpfs|nsfs|autofs", mountpoint!~"/var/lib/docker/.*|/host(/.*)?"}
+              /
+              (node_filesystem_size_bytes{fstype!~"tmpfs|overlay|squashfs|ramfs|devtmpfs|nsfs|autofs", mountpoint!~"/var/lib/docker/.*|/host(/.*)?"} > 0)
+            )
+          ) * 100 > 85
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Disk almost full on {{ $labels.instance }}{{ if $labels.name }} ({{ $labels.name }}){{ end }}"
+          description: "Filesystem {{ $labels.mountpoint }} on {{ $labels.instance }}{{ if $labels.name }} ({{ $labels.name }}){{ end }} is {{ printf \"%.1f\" $value }}% full (threshold: 85%)."

@@ -193,5 +193,6 @@ Loki + Grafana Alloy (Promtail is deprecated), Node Exporter basic auth/TLS, `pr
 | 2026-12-07 | Omit `LICENSE` file in v1 scaffold | Owner instructed not to write a license file yet |
 | 2026-12-07 | Pin Prometheus image to `prom/prometheus:v3.16.0` | Latest stable Prometheus release at implementation time |
 | 2026-12-07 | Pin Node Exporter image to `prom/node-exporter:v1.13.1` | Latest stable Node Exporter release at implementation time |
+| 2026-12-07 | Refine `HighCPU` (`avg without (cpu, mode)`) and `DiskAlmostFull` (exclude `nsfs\|autofs`, `/var/lib/docker/.*`, `/host(/.*)?`, and `size > 0` guard) | Preserve `name` label in `HighCPU` annotations and avoid container/rootfs duplicate mountpoint noise |
 
 The agent appends new entries here (pinned versions, dashboard revision, demo mechanism, any deviation).
