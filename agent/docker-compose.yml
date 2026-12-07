@@ -1,0 +1,14 @@
+services:
+  node-exporter:
+    image: prom/node-exporter:v1.13.1
+    restart: unless-stopped
+    # Host networking exposes real host interfaces and ensures ufw firewall rules
+    # apply (Docker-published ports bypass ufw via iptables NAT chains).
+    network_mode: host
+    pid: host
+    command:
+      - --path.rootfs=/host
+      - --web.listen-address=${NODE_EXPORTER_BIND:-0.0.0.0}:${NODE_EXPORTER_PORT:-9100}
+    volumes:
+      # Mount host rootfs read-only with rslave so host mount points and disk stats are accurate
+      - /:/host:ro,rslave

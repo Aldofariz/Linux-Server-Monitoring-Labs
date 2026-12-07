@@ -34,7 +34,7 @@ Status legend: `[ ]` todo, `[~]` in progress, `[x]` done.
 ---
 
 ## T2: Node Exporter agent
-- [ ] **Depends on:** T0
+- [x] **Depends on:** T0
 
 **Do**
 - Write `agent/docker-compose.yml` per section 5.3 (host network, host pid, `/` mounted at `/host:ro,rslave`, rootfs flag, configurable listen address and port).

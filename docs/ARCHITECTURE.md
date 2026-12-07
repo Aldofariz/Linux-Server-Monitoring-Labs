@@ -192,5 +192,6 @@ Loki + Grafana Alloy (Promtail is deprecated), Node Exporter basic auth/TLS, `pr
 | 2026-12-07 | Keep `README.md`, `AGENTS.md`, `ARCHITECTURE.md`, and `TASKS.md` under `docs/` | Owner preference to keep the repository root clean |
 | 2026-12-07 | Omit `LICENSE` file in v1 scaffold | Owner instructed not to write a license file yet |
 | 2026-12-07 | Pin Prometheus image to `prom/prometheus:v3.16.0` | Latest stable Prometheus release at implementation time |
+| 2026-12-07 | Pin Node Exporter image to `prom/node-exporter:v1.13.1` | Latest stable Node Exporter release at implementation time |
 
 The agent appends new entries here (pinned versions, dashboard revision, demo mechanism, any deviation).
