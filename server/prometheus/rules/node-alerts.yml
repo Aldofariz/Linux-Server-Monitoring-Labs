@@ -36,15 +36,15 @@ groups:
           description: "Memory usage on {{ $labels.instance }}{{ if $labels.name }} ({{ $labels.name }}){{ end }} is {{ printf \"%.1f\" $value }}% (threshold: 90%) for 10 minutes."
 
       # DiskAlmostFull: fires when a host filesystem exceeds 85% usage for 10 minutes.
-      # Excludes pseudo/container filesystems, Docker overlay paths, `/host` mounts, and zero-size fs.
+      # Excludes pseudo/container/9p filesystems, Docker overlay paths, `/host` mounts, and zero-size fs.
       # Tune by changing `> 85` (e.g., `> 80` or `> 90`) or adjusting `for: 10m`.
       - alert: DiskAlmostFull
         expr: >-
           (
             1 - (
-              node_filesystem_avail_bytes{fstype!~"tmpfs|overlay|squashfs|ramfs|devtmpfs|nsfs|autofs", mountpoint!~"/var/lib/docker/.*|/host(/.*)?"}
+              node_filesystem_avail_bytes{fstype!~"tmpfs|overlay|squashfs|ramfs|devtmpfs|nsfs|autofs|9p", mountpoint!~"/var/lib/docker/.*|/host(/.*)?"}
               /
-              (node_filesystem_size_bytes{fstype!~"tmpfs|overlay|squashfs|ramfs|devtmpfs|nsfs|autofs", mountpoint!~"/var/lib/docker/.*|/host(/.*)?"} > 0)
+              (node_filesystem_size_bytes{fstype!~"tmpfs|overlay|squashfs|ramfs|devtmpfs|nsfs|autofs|9p", mountpoint!~"/var/lib/docker/.*|/host(/.*)?"} > 0)
             )
           ) * 100 > 85
         for: 10m

@@ -394,7 +394,7 @@ Alertmanager also includes an inhibit rule: when a `critical` alert (such as `In
 ## Platform notes
 
 - **Docker Desktop (Windows / macOS):** In demo mode, containers run inside Docker Desktop's internal Linux VM, so Node Exporter metrics reflect **Docker's Linux VM**, not your Windows or macOS host hardware. For real host metrics, use native Linux or multi-node mode targeting Linux VMs.
-- **Windows + WSL2:** Keep the cloned repository inside your WSL2 Linux filesystem (for example `~/projects/Linux-Server-Monitoring-Labs`), **not** under `/mnt/c/...`, for better file-watching/mount performance and consistent Linux permissions. `.gitattributes` enforces LF line endings for scripts, YAML, templates, and JSON files.
+- **Windows + WSL2:** Keep the cloned repository inside your WSL2 Linux filesystem (for example `~/projects/Linux-Server-Monitoring-Labs`), **not** under `/mnt/c/...`, for better file-watching/mount performance and consistent Linux permissions. `.gitattributes` enforces LF line endings for scripts, YAML, templates, and JSON files. Note that WSL2 exposes Windows drives and driver paths (such as `/usr/lib/wsl/drivers`) as `9p` mounts, which `DiskAlmostFull` excludes by default to avoid false alerts from Windows disk usage.
 
 ## Upgrading
 
@@ -444,6 +444,8 @@ Your Prometheus metrics, Alertmanager silences, and Grafana settings remain pres
   - Find what is using the port (`ss -tulpn | grep 3000` on Linux, or `netstat -ano | findstr 3000` on Windows) and stop the conflicting process, or change `NODE_EXPORTER_PORT` in `agent/.env` for Node Exporter.
 - **Volume permission errors:**
   - Named volumes (`prometheus_data`, `alertmanager_data`, `grafana_data`) handle container UIDs (`nobody` / `472`) automatically. If you switched from host bind-mounts or see permission denied errors, inspect container logs (`docker compose logs <service>`) and avoid manually creating host directories owned by `root` for data storage.
+- **False `DiskAlmostFull` alert on WSL2 / Docker Desktop (e.g., `/usr/lib/wsl/drivers`):**
+  - WSL2 mounts Windows host drives/paths using the `9p` filesystem, so they may appear in Node Exporter disk panels alongside Linux filesystems. `DiskAlmostFull` in `server/prometheus/rules/node-alerts.yml` excludes `fstype=~"9p"` so Windows drive usage does not trigger false alerts.
 - **CRLF errors in `entrypoint.sh` (e.g., `/bin/sh^M: bad interpreter`):**
   - Convert line endings to LF (`dos2unix server/alertmanager/entrypoint.sh`) or re-checkout with Git respecting `.gitattributes` (`git checkout -- server/alertmanager/entrypoint.sh`), and ensure `entrypoint.sh` has executable permissions (`chmod +x server/alertmanager/entrypoint.sh`).
 
@@ -453,7 +455,3 @@ Your Prometheus metrics, Alertmanager silences, and Grafana settings remain pres
 - Basic auth / TLS for Node Exporter endpoints
 - Predictive disk-full alert using `predict_linear`
 - Additional infrastructure dashboards
-
-## License
-
-No license file is included in this repository yet. Contact the repository owner before redistributing or using this project in production.
