@@ -1,0 +1,9 @@
+# List target VMs running Node Exporter here.
+# Prometheus reloads this file automatically every 30s (no restart needed).
+# Uncomment and edit the example below to add your first target:
+#
+# - targets: ["192.168.56.102:9100"]
+#   labels:
+#     name: vm-target-1
+#     environment: lab
+#     role: general
