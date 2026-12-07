@@ -22,6 +22,9 @@ services:
       timeout: 5s
       retries: 3
       start_period: 15s
+    depends_on:
+      alertmanager:
+        condition: service_healthy
     networks:
       - monitoring
 
@@ -74,6 +77,9 @@ services:
       timeout: 5s
       retries: 3
       start_period: 20s
+    depends_on:
+      prometheus:
+        condition: service_healthy
     networks:
       - monitoring
 

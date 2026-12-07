@@ -90,7 +90,7 @@ Status legend: `[ ]` todo, `[~]` in progress, `[x]` done.
 ---
 
 ## T6: Complete server compose
-- [ ] **Depends on:** T1, T3, T4, T5
+- [x] **Depends on:** T1, T3, T4, T5
 
 **Do**
 - Review `server/docker-compose.yml` as a whole: service ordering and `depends_on` with healthchecks, shared network, volumes, consistent variable names with `.env.example`.
