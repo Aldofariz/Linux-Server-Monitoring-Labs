@@ -76,7 +76,7 @@ Status legend: `[ ]` todo, `[~]` in progress, `[x]` done.
 ---
 
 ## T5: Grafana provisioning and dashboard
-- [ ] **Depends on:** T1
+- [x] **Depends on:** T1
 
 **Do**
 - Add the Grafana service to `server/docker-compose.yml` per section 5.6 (required admin password with a clear error, no sign-up, no anonymous access, named volume, healthcheck, localhost binding).
