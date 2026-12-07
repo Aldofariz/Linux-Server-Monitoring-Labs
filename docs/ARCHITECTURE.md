@@ -37,7 +37,7 @@ Data flow: `Node Exporter <-(scrape, pull)- Prometheus -(alerts)-> Alertmanager 
 ## 4. Repository layout (target)
 
 ```
-infra-monitoring-labs/
+Linux-Server-Monitoring-Labs/
 ├── .env.example
 ├── .gitignore                  # ignores .env, local data
 ├── .gitattributes              # *.sh, *.yml, *.yaml, *.tmpl, *.json, *.md text eol=lf

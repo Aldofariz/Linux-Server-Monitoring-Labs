@@ -128,7 +128,7 @@ Status legend: `[ ]` todo, `[~]` in progress, `[x]` done.
 ---
 
 ## T9 (final): Complete README.md
-- [ ] **Depends on:** T8
+- [x] **Depends on:** T8
 
 The README is the main deliverable for end users. Complete **every** `TODO(T9)` section in the existing README.md. It must let a beginner who has only Docker installed run each mode successfully, using the real commands, paths, ports and variable names of the implemented project.
 

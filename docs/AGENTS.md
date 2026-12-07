@@ -1,6 +1,6 @@
 # AGENTS.md: Rules for AI coding agents
 
-You are implementing the **Infrastructure Monitoring Lab** (Prometheus, Node Exporter, Grafana, Alertmanager, Docker Compose). Follow these rules.
+You are implementing **Linux Server Monitoring Labs** (`Linux-Server-Monitoring-Labs`: Prometheus, Node Exporter, Grafana, Alertmanager, Docker Compose). Follow these rules.
 
 ## Read first
 1. [README.md](README.md) for the project overview
