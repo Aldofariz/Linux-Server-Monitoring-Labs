@@ -1,0 +1,9 @@
+# Enforce LF line endings so shell scripts and configs work cleanly on Linux/WSL
+* text=auto eol=lf
+*.sh text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.tmpl text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+.env.example text eol=lf
